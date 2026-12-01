@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "snapshot_at": "2026-11-24T12:05:41.333086+00:00",
-  "verification_note": "Captura autenticada do catálogo público em UTC. verified preserva a data de verificação de cada oferta. Valores anunciados não confirmam elegibilidade, aprovação ou saldo.",
+  "snapshot_at": "2026-12-01T13:54:48.989Z",
+  "verification_note": "Data da captura do catálogo público em UTC. 'verified' é a data da verificação de cada oferta. Créditos anunciados não significam candidatura aprovada, saldo concedido ou elegibilidade individual.",
   "record_count": 41,
   "license": {
     "id": "ODC-By-1.0",

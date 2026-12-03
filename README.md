@@ -1,6 +1,16 @@
 # Open Startup Deals
 
-Catálogo público de créditos, free tiers, descontos e benefícios para startups, desenvolvedores solo e estudantes.
+[![Saúde do catálogo](https://img.shields.io/github/actions/workflow/status/felipetruman/open-startup-deals/catalog-health.yml?branch=main&label=cat%C3%A1logo)](https://github.com/felipetruman/open-startup-deals/actions/workflows/catalog-health.yml)
+[![Licença dos dados ODC-By 1.0](https://img.shields.io/badge/dados-ODC--By%201.0-276553)](https://opendatacommons.org/licenses/by/1-0/)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](#testes)
+
+Catálogo público de créditos, planos gratuitos e descontos para startups, fundadores solo e estudantes. Compare o benefício anunciado, os requisitos de participação e a data da última verificação antes de acessar o programa oficial.
+
+**[Explorar o catálogo](http://vcaaas.me/open-startup-deals/)** · [Consultar o dataset JSON](data/deals.json)
+
+## Como consultar
+
+Busque pelo nome do programa, organização, categoria, país ou público. Cada oferta remete à fonte oficial quando disponível. Para análise ou integração, o JSON também reúne estágio, elegibilidade, prazo e evidências conforme a disponibilidade dos dados.
 
 ## Publicação sem expor dados privados
 

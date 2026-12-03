@@ -4,7 +4,9 @@ import json
 import sys
 import tempfile
 import unittest
+from argparse import Namespace
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import catalog_public as pub  # noqa: E402
@@ -21,6 +23,80 @@ def row(offer_id):
 
 
 class PublicCatalogTests(unittest.TestCase):
+    def test_failed_exports_preserve_previous_snapshot_bytes(self):
+        previous_rows = [row(offer_id) for offer_id in "abcde"]
+        invalid_rows = {
+            "duplicate": previous_rows + [row("a")],
+            "private text": [dict(previous_rows[0], evidence="user@example.com"), *previous_rows[1:]],
+            "invalid URL": [dict(previous_rows[0], official="http://example.com"), *previous_rows[1:]],
+            "shrink at retention threshold": previous_rows[:4],
+            "low retention at same size": previous_rows[:3] + [row("f"), row("g")],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "private.json"
+            snapshot = root / "snapshot.json"
+            previous = json.dumps({"deals": previous_rows}).encode()
+            snapshot.write_bytes(previous)
+            args = Namespace(
+                input=source, output=snapshot, previous=snapshot, min_retention=0.8,
+                allow_shrink=False, collected_at=None,
+            )
+            for name, rows in invalid_rows.items():
+                with self.subTest(name=name):
+                    source.write_text(json.dumps(rows), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        pub.run_export(args)
+                    self.assertEqual(snapshot.read_bytes(), previous)
+
+    def test_interrupted_write_preserves_previous_snapshot_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "private.json"
+            snapshot = root / "snapshot.json"
+            source.write_text(json.dumps([row("a"), row("b")]), encoding="utf-8")
+            previous = json.dumps({"deals": [row("a")]}).encode()
+            snapshot.write_bytes(previous)
+            args = Namespace(
+                input=source, output=snapshot, previous=snapshot, min_retention=0.8,
+                allow_shrink=False, collected_at=None,
+            )
+
+            def interrupted_dump(data, handle, **kwargs):
+                handle.write('{"deals": [')
+                raise OSError("simulated disk write failure")
+
+            def interrupted_write_text(path, data, **kwargs):
+                with path.open("w", encoding="utf-8") as handle:
+                    interrupted_dump(data, handle, **kwargs)
+
+            with (
+                patch("catalog_public.json.dump", side_effect=interrupted_dump),
+                patch.object(Path, "write_text", interrupted_write_text),
+            ):
+                with self.assertRaisesRegex(OSError, "simulated disk write failure"):
+                    pub.run_export(args)
+            self.assertEqual(snapshot.read_bytes(), previous)
+            self.assertEqual(set(root.iterdir()), {source, snapshot})
+
+    def test_check_rejects_fields_that_would_be_discarded_on_export(self):
+        valid = {
+            "deals": [row("a")], "record_count": 1, "snapshot_at": pub.utcnow().isoformat(),
+        }
+        invalid = (
+            dict(valid, private_notes="synthetic"),
+            dict(valid, deals=[dict(row("a"), application={"contact": "synthetic"})]),
+            dict(valid, license={"id": "ODC-By-1.0", "private_notes": "synthetic"}),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "snapshot.json"
+            for doc in invalid:
+                with self.subTest(doc=doc):
+                    file.write_text(json.dumps(doc), encoding="utf-8")
+                    args = Namespace(input=file, max_age_hours=None)
+                    with self.assertRaisesRegex(ValueError, "unexpected public fields"):
+                        pub.run_check(args)
+
     def test_public_allowlist_drops_private_fields(self):
         item = row("a")
         item.update({

@@ -6,7 +6,7 @@
 
 Catálogo público de créditos, planos gratuitos e descontos para startups, fundadores solo e estudantes. Compare o benefício anunciado, os requisitos de participação e a data da última verificação antes de acessar o programa oficial.
 
-**[Explorar o catálogo](http://vcaaas.me/open-startup-deals/)** · [Consultar o dataset JSON](data/deals.json)
+**[Consultar o catálogo em JSON](data/deals.json)**
 
 ## Como consultar
 

@@ -7,9 +7,11 @@ caller. Never give GitHub Actions a private-site session or service token.
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 FIELDS = (
@@ -19,6 +21,8 @@ FIELDS = (
     "evidence", "verified",
 )
 REQUIRED = ("id", "name", "org", "official")
+SNAPSHOT_FIELDS = {"schema_version", "snapshot_at", "verification_note", "record_count", "license", "deals"}
+DEFAULT_LICENSE = {"id": "ODC-By-1.0", "url": "https://opendatacommons.org/licenses/by/1-0/"}
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$")
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 SECRETS_RE = re.compile(
@@ -134,6 +138,38 @@ def read_json(path):
         return json.load(fh)
 
 
+def validate_metadata(doc):
+    if type(doc.get("schema_version", 1)) is not int:
+        raise ValueError("schema_version must be an integer")
+    if "verification_note" in doc:
+        check_public_text(doc["verification_note"], "verification_note")
+    if "license" in doc:
+        license_info = doc["license"]
+        if not isinstance(license_info, dict) or license_info.keys() - {"id", "url"}:
+            raise ValueError("License has unexpected public fields or is not an object")
+        check_public_text(license_info.get("id"), "license.id")
+        if checked_url(license_info.get("url")) != license_info["url"]:
+            raise ValueError("license.url must be a normalized public HTTPS URL")
+
+
+def write_snapshot(path, snapshot):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            json.dump(snapshot, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def run_export(args):
     fresh = validate_deals(items_from(read_json(args.input)))
     old = read_json(args.previous) if args.previous and Path(args.previous).exists() else None
@@ -160,21 +196,25 @@ def run_export(args):
             "candidatura aprovada, saldo concedido ou elegibilidade individual."
         ),
         "record_count": len(fresh),
-        "license": (
-            old.get("license", {"id": "ODC-By-1.0", "url": "https://opendatacommons.org/licenses/by/1-0/"})
-            if old else {"id": "ODC-By-1.0", "url": "https://opendatacommons.org/licenses/by/1-0/"}
-        ),
+        "license": old.get("license", DEFAULT_LICENSE) if old else DEFAULT_LICENSE,
         "deals": fresh,
     }
-    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    validate_metadata(out)
+    write_snapshot(Path(args.output), out)
     print(f"EXPORTED {len(fresh)} public rows at {out['snapshot_at']}")
 
 
 def run_check(args):
     doc = read_json(args.input)
-    rows = validate_deals(items_from(doc))
-    if doc.get("record_count") != len(rows):
+    if not isinstance(doc, dict) or doc.keys() - SNAPSHOT_FIELDS:
+        raise ValueError("Snapshot has unexpected public fields or is not an object")
+    validate_metadata(doc)
+    public_rows = doc.get("deals")
+    rows = validate_deals(public_rows)
+    if any(item.keys() - FIELDS for item in public_rows):
+        raise ValueError("An offer has unexpected public fields")
+    count = doc.get("record_count")
+    if type(count) is not int or count != len(rows):
         raise ValueError("record_count disagrees with actual number of offers")
     ts = iso_time(doc.get("snapshot_at"))
     age = (utcnow() - ts).total_seconds() / 3600

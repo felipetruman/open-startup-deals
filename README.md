@@ -24,12 +24,7 @@ A última verificação falha deliberadamente quando o dataset passa de 13 horas
 
 ## Exportação manual autorizada
 
-Obtenha, usando acesso legítimo ao Site, um JSON completo do `GET /api/catalog-sync`, salve-o temporariamente como `private-catalog.json` (fora do controle de versão) e execute:
-
-```bash
-python scripts/catalog_public.py export --input private-catalog.json --previous data/deals.json --output data/deals.json
-python scripts/catalog_public.py check --input data/deals.json
-```
+Siga o [roteiro de recuperação do catálogo](docs/catalog-recovery.md) para verificar a captura e gerar um candidato em diretório temporário antes de alterar o dataset público.
 
 Somente os seguintes campos podem sair do Site para o dataset público: `id`, `name`, `org`, `category`, `country`, `audience`, `stage`, `eligibility`, `requirements`, `value`, `amount`, `currency`, `validity`, `deadline`, `status`, `confidence`, `official`, `evidence`, `verified`.
 

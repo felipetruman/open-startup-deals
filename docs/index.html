@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open Startup Deals | Catálogo de benefícios</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f8f3;color:#18382f;font:1rem/1.55 "Inter",system-ui,sans-serif}main,nav{max-width:1100px;margin:auto;padding:24px}nav{display:flex;justify-content:space-between;border-bottom:1px solid #bccac0}a{color:#125e46}h1{font-size:clamp(2.8rem,8vw,6rem);line-height:1;letter-spacing:-.06em;margin:48px 0 16px}header p{max-width:58ch;font-size:1.2rem}input{width:100%;padding:14px;border:1px solid #849c8c;border-radius:6px;font:inherit}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}article{background:white;border:1px solid #ccd6cd;border-radius:8px;padding:20px}h2{line-height:1.2;margin:8px 0}small{color:#476455}label{display:block;font-weight:650;margin-top:30px}</style>
+<nav><strong>Open Startup Deals</strong><a href="https://github.com/felipetruman/open-startup-deals">GitHub ↗</a></nav><main><header><h1>Radar de benefícios</h1><p>Encontre créditos, planos gratuitos e descontos para startups, estudantes e quem empreende solo.</p></header><p id="capture"></p><label for="search">Buscar por programa, categoria ou público</label><input id="search" type="search" placeholder="Ex.: nuvem, estudante, AWS"><p id="status" role="status">Carregando catálogo…</p><section id="cards" aria-label="Ofertas"></section><noscript>Ative o JavaScript para pesquisar as ofertas.</noscript><footer><p><a href="https://github.com/felipetruman/open-startup-deals/blob/main/data/deals.json">Consultar dados públicos em JSON</a></p></footer></main>
+<script type="module">
+const source='https://raw.githubusercontent.com/felipetruman/open-startup-deals/main/data/deals.json';
+const field=document.querySelector('#search'), status=document.querySelector('#status'), cards=document.querySelector('#cards');
+const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function append(parent,tag,value){const element=document.createElement(tag);element.textContent=value;parent.append(element);return element}
+try{
+ const response=await fetch(source);if(!response.ok)throw Error();
+ const data=await response.json();
+ const date=new Date(data.snapshot_at);
+ document.querySelector('#capture').textContent='Captura do catálogo em '+date.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' (Brasília).'+(Date.now()-date>13*3600000?' A captura ultrapassou a janela de atualização de 13 horas.':'');
+ function render(){
+ const matches=data.deals.filter(d=>normalize([d.name,d.org,d.category,d.audience,d.country].join(' ')).includes(normalize(field.value.trim())));
+ cards.replaceChildren();status.textContent=matches.length?matches.length+' oferta(s) encontrada(s)':'Nenhuma oferta encontrada. Tente outro termo.';
+ for(const d of matches){const card=document.createElement('article');append(card,'small',d.category);append(card,'h2',d.name);append(card,'strong',d.value||d.org);append(card,'p',d.eligibility||d.requirements||'Consulte os critérios do programa.');if(d.verified)append(card,'p','Verificação da oferta: '+d.verified);if(/^https?:\/\//i.test(d.official)){const link=append(card,'a','Consultar programa ↗');link.href=d.official}cards.append(card)}
+ }
+ render();field.addEventListener('input',render);
+}catch{status.textContent='Falha ao carregar as ofertas. Consulte o JSON abaixo.';field.disabled=true}
+</script></html>

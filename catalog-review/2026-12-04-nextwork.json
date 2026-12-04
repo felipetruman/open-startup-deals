@@ -413,13 +413,13 @@
       "audience": [
         "Startups"
       ],
-      "eligibility": "Nova cliente, empresa com menos de 10 anos, menos de 250 funcionários e até Série B; de 50 a 249 funcionários exige indicação.",
+      "eligibility": "Os termos do formulário brasileiro exigem novo cliente com investimento externo, de Angel até Série B, e até 50 funcionários sem indicação ou até 250 com parceiro. A FAQ diverge; não considerar startups autofinanciadas elegíveis sem confirmação escrita.",
       "value": "6 meses grátis na base; até 2 anos via parceiros específicos",
       "validity": "6 a 24 meses",
       "status": "Confirmado",
-      "confidence": "Alta",
+      "confidence": "Média",
       "official": "https://www.zendesk.com.br/business/startups/",
-      "evidence": "A página brasileira também admite bootstrapped. Oferta básica não exige VC para empresas menores elegíveis.",
+      "evidence": "A FAQ menciona startups autofinanciadas, mas os termos junto ao formulário exigem financiamento externo. A FAQ anuncia seis meses na oferta base, com extensão sujeita ao parceiro.",
       "verified": "2026-12-04"
     },
     {

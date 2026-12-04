@@ -1,0 +1,719 @@
+{
+  "type": "catalog_review_batch",
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "discovery_source": "https://app.notion.com/p/itsnextwork/Free-money-for-startups-2M-in-credits-and-grants-429050a555fa81a29306f9b98441f82e",
+  "baseline": {
+    "commit": "71cd68d367d763405c7507aa27ae6d892352c9c3",
+    "public_record_count": 41
+  },
+  "new_candidates": [
+    {
+      "id": "thiel-fellowship",
+      "name": "Thiel Fellowship",
+      "org": "Thiel",
+      "category": "Subvenção",
+      "country": "Internacional",
+      "audience": [
+        "Fundadores"
+      ],
+      "eligibility": "Fundadores jovens sem graduação; verificar o corte etário e as regras de matrícula no formulário.",
+      "value": "US$ 250.000",
+      "amount": 250000,
+      "currency": "USD",
+      "validity": "2 anos",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://thielfellowship.org/",
+      "evidence": "O programa financia pessoas que adiam ou interrompem a faculdade.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "emergent-ventures",
+      "name": "Emergent Ventures",
+      "org": "Mercatus Center",
+      "category": "Subvenção",
+      "country": "Internacional",
+      "audience": [
+        "Fundadores"
+      ],
+      "eligibility": "Aberto a candidatos do mundo todo com projetos de impacto. Uma candidatura por pessoa e projeto.",
+      "value": "Valor caso a caso",
+      "validity": "Conforme concessão",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.mercatus.org/emergent-ventures",
+      "evidence": "A organização só permite IA para revisão de texto, não para redigir a inscrição.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "gcp-scale-ai",
+      "name": "Google for Startups Cloud Program",
+      "org": "Google Cloud",
+      "category": "Créditos em nuvem",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Scale: startups financiadas, fundadas há até cinco anos. Série A recente e limite de US$ 5.000 em créditos prévios conforme critérios oficiais.",
+      "value": "Até US$ 350.000 na trilha AI-first",
+      "amount": 350000,
+      "currency": "USD",
+      "validity": "2 anos",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://cloud.google.com/startup/ai",
+      "evidence": "AI-first: até US$ 250.000 no ano 1. No ano 2, cobre 20% do uso elegível, até US$ 100.000. Modelos de terceiros não são cobertos. Não substitui o Start Tier autofinanciado.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "cloudflare-startups-tier-2",
+      "name": "Cloudflare for Startups – Tier 2",
+      "org": "Cloudflare",
+      "category": "Créditos em nuvem",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Tier 2: menos de US$ 5 milhões captados e financiamento de parceiro afiliado.",
+      "value": "Até US$ 100.000",
+      "amount": 100000,
+      "currency": "USD",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.cloudflare.com/startups/",
+      "evidence": "Workers AI não coberto para novos participantes desde 1/12. AI Gateway excluído.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "cloudflare-startups-tier-1",
+      "name": "Cloudflare for Startups – Tier 1",
+      "org": "Cloudflare",
+      "category": "Créditos em nuvem",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Tier 1: US$ 5 milhões ou mais captados e financiamento de parceiro afiliado.",
+      "value": "Até US$ 350.000",
+      "amount": 350000,
+      "currency": "USD",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.cloudflare.com/startups/",
+      "evidence": "Workers AI não coberto para novos participantes desde 1/12. AI Gateway excluído.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "aws-activate-portfolio",
+      "name": "AWS Activate Portfolio",
+      "org": "Amazon Web Services",
+      "category": "Créditos em nuvem",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Pré-Série B, fundada há até 10 anos e com conta AWS Paid Tier. Exige Org ID de um Activate Provider; a regra de créditos anteriores também se aplica.",
+      "value": "Até US$ 200.000",
+      "amount": 200000,
+      "currency": "USD",
+      "validity": "Conforme concessão",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://aws.amazon.com/startups/credits",
+      "evidence": "A oferta de IA acima do teto Portfolio é separada e apenas por convite.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "databricks-neon-vc-backed",
+      "name": "Databricks Startup Program – Neon VC-Backed",
+      "org": "Databricks",
+      "category": "Créditos em nuvem",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Startup com pelo menos US$ 1 milhão de VC ou participante de aceleradora reconhecida, conforme avaliação.",
+      "value": "Até US$ 200.000 em Neon e Databricks",
+      "amount": 200000,
+      "currency": "USD",
+      "validity": "12 meses desde a aceitação",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://neon.com/startups",
+      "evidence": "O teto combina Neon e Databricks; não somar ao benefício Self-Funded. Cobrança normal após saldo ou expiração.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "datadog-startups",
+      "name": "Datadog for Startups",
+      "org": "Datadog",
+      "category": "Créditos em nuvem",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Série A ou anterior, nova na Datadog, com indicação de parceiro oficial.",
+      "value": "Até US$ 100.000 em créditos",
+      "amount": 100000,
+      "currency": "USD",
+      "validity": "Até 12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.datadoghq.com/partner/datadog-for-startups/",
+      "evidence": "A oferta atual menciona a plataforma completa, não apenas o plano Pro.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "mongodb-startups",
+      "name": "MongoDB for Startups",
+      "org": "MongoDB",
+      "category": "Créditos em nuvem",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Startups de software em estágio inicial; clientes Atlas de contas existentes podem se candidatar, conforme avaliação.",
+      "value": "Até US$ 15.000 no Atlas",
+      "amount": 15000,
+      "currency": "USD",
+      "validity": "6 meses para US$ 500; 12 meses acima disso",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.mongodb.com/startups",
+      "evidence": "O valor depende de estágio e parceiro, se houver. Top-ups dependem de revisão; saldo começa na ativação do código.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "auth0-startups",
+      "name": "Auth0 for Startups",
+      "org": "Auth0",
+      "category": "Plano promocional",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Startups com VC, menos de US$ 5 milhões captados e menos de US$ 1 milhão em ARR; demais critérios no formulário.",
+      "value": "B2B Professional grátis, até 100 mil MAU",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://auth0.com/startups",
+      "evidence": "Clientes pagos Auth0/Okta e participantes anteriores não são elegíveis.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "pinecone-startups",
+      "name": "Pinecone for Startups",
+      "org": "Pinecone",
+      "category": "Plano promocional",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Startups com menos de 100 pessoas e até Série A; verificar critérios do programa.",
+      "value": "Standard e Pro Support gratuitos, mais créditos e descontos variáveis",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.pinecone.io/startup-program/",
+      "evidence": "A página não fixa montante geral de créditos.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "clerk-startups",
+      "name": "Clerk for Startups",
+      "org": "Clerk",
+      "category": "Desconto",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Até um ano após lançamento e até US$ 5 milhões captados com VC; parceiro opcional no formulário.",
+      "value": "Desconto no Clerk Pro",
+      "validity": "Começa com a aprovação",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://clerk.com/startups",
+      "evidence": "Não classificar como plano Pro grátis ou atribuir desconto fixo.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "claude-startups-vc",
+      "name": "Claude for Startups – parceiros VC",
+      "org": "Anthropic",
+      "category": "Créditos de IA",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Startups apoiadas por VC da rede de parceiros da Anthropic; solicitar pelo VC elegível.",
+      "value": "Até US$ 100.000 em créditos adicionais de API",
+      "amount": 100000,
+      "currency": "USD",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://claude.com/programs/startups",
+      "evidence": "Não tratar como reabertura da coorte direta; crédito elegível apenas na API própria.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "modal-startups",
+      "name": "Modal for Startups",
+      "org": "Modal",
+      "category": "Créditos de IA",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Novo cliente que recebeu VC parceiro ou captou mais de US$ 1 milhão de VC. Há trilha separada para estágios posteriores.",
+      "value": "Créditos de computação definidos caso a caso",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://modal.com/startups",
+      "evidence": "Benefício de computação, não mensalidade Team/Enterprise. Exige meio de pagamento; não confundir com Modal for Builders.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "assemblyai-startups",
+      "name": "AssemblyAI for Startups",
+      "org": "AssemblyAI",
+      "category": "Créditos de IA",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "De bootstrapped até Série A, produto de voz ou áudio e lançamento em até seis meses.",
+      "value": "Créditos recorrentes com valor definido na concessão",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.assemblyai.com/contact/startup-program",
+      "evidence": "Cobre a infraestrutura elegível de voz, como STT, streaming e ditado. O desconto não se aplica ao LLM Gateway.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "mixpanel-startups",
+      "name": "Mixpanel for Startups",
+      "org": "Mixpanel",
+      "category": "Plano promocional",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Startup sujeita aos critérios do programa; limites e elegibilidade final no formulário.",
+      "value": "Primeiro ano grátis; US$ 145.000 de valor promocional anunciado",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://mixpanel.com/startups",
+      "evidence": "O número é valor de referência da plataforma, não dinheiro ou saldo reutilizável.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "retool-startups",
+      "name": "Retool for Startups",
+      "org": "Retool",
+      "category": "Desconto",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Autofinanciada ou até Série A, menos de US$ 10 milhões captados, até 10 anos, nova no plano mensal Team ou Business.",
+      "value": "Cupom de 100%, até US$ 60.000 em valor",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://retool.com/startups",
+      "evidence": "A inscrição exige trocar para um plano pago antes da decisão. O cupom é aplicado após aprovação; conferir exposição à cobrança.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "miro-startups",
+      "name": "Miro for Startups",
+      "org": "Miro",
+      "category": "Plano promocional",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Trilha direta de 3 meses para equipes elegíveis com e-mail corporativo. Período de 6 meses via parceiro.",
+      "value": "Business e Miro AI grátis por 3 ou 6 meses",
+      "validity": "3 ou 6 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://miro.com/startups/",
+      "evidence": "Valor de referência de até US$ 12.000 não é verba entregue.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "github-startups",
+      "name": "GitHub for Startups",
+      "org": "GitHub",
+      "category": "Créditos de SaaS",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Parceiro do programa e financiamento externo até Série B. Sem Enterprise nos últimos 6 meses e sem concessões anteriores elegíveis.",
+      "value": "US$ 10.000 em créditos de plataforma",
+      "amount": 10000,
+      "currency": "USD",
+      "validity": "Até 12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://github.com/enterprise/startups",
+      "evidence": "Créditos para Enterprise e add-ons elegíveis, não equivalentes ao Student Developer Pack.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "hubspot-startups",
+      "name": "HubSpot for Startups",
+      "org": "HubSpot",
+      "category": "Desconto",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Programa para startups em Seed/Série A, sujeito à validação comercial.",
+      "value": "Até 90% no primeiro ano conforme oferta",
+      "validity": "Primeiro ano no maior desconto",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.hubspot.com/startups",
+      "evidence": "Desconto sobre assinatura ou produtos elegíveis. Serviços por uso e créditos de IA podem ter condições separadas.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "intercom-early-stage",
+      "name": "Intercom Early Stage",
+      "org": "Intercom",
+      "category": "Desconto",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Até US$ 10 milhões captados, menos de 15 pessoas e sem assinatura elegível anterior; conferir formulário.",
+      "value": "Até 93% no primeiro ano; 400 resoluções Fin por mês",
+      "validity": "Desconto escalonado por 3 anos",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.intercom.com/early-stage",
+      "evidence": "Fin excedente e Fin Voice, telefone, SMS e WhatsApp não estão cobertos pelo maior desconto.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "zendesk-startups",
+      "name": "Zendesk for Startups",
+      "org": "Zendesk",
+      "category": "Plano promocional",
+      "country": "Brasil",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Nova cliente, empresa com menos de 10 anos, menos de 250 funcionários e até Série B; de 50 a 249 funcionários exige indicação.",
+      "value": "6 meses grátis na base; até 2 anos via parceiros específicos",
+      "validity": "6 a 24 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.zendesk.com.br/business/startups/",
+      "evidence": "A página brasileira também admite bootstrapped. Oferta básica não exige VC para empresas menores elegíveis.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "linear-startups",
+      "name": "Linear for Startups",
+      "org": "Linear",
+      "category": "Plano promocional",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Usuário não pagante, menos de 50 funcionários e vínculo com parceiro oficial.",
+      "value": "Business grátis pelo período da oferta do parceiro",
+      "validity": "Conforme oferta do parceiro",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://linear.app/startups",
+      "evidence": "Ao fim, assinatura Business renova pelo preço padrão se não for alterada ou cancelada.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "docusign-startups",
+      "name": "DocuSign for Startups",
+      "org": "Docusign",
+      "category": "Desconto",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Startup financiada por VC parceiro; até 50 assentos.",
+      "value": "30% no eSignature Business Pro ou 40% no IAM Starter",
+      "validity": "2 anos",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.docusign.com/lp/startups",
+      "evidence": "Aplica-se a assinaturas anuais elegíveis. 40% não corresponde ao eSignature Business Pro.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "asana-startups",
+      "name": "Asana for Startups",
+      "org": "Asana",
+      "category": "Desconto",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Startup elegível até Série A com código de parceiro, conforme regras do programa.",
+      "value": "Desconto com código em Starter ou Advanced anual",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://asana.com/startups",
+      "evidence": "Confirmar o desconto no checkout. Não confundir com plano gratuito.",
+      "verified": "2026-12-04"
+    },
+    {
+      "id": "apollo-startups",
+      "name": "Apollo for Startups",
+      "org": "Apollo",
+      "category": "Desconto",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Menos de 20 pessoas, domínio comercial, sem assinatura Apollo e com vínculo a parceiro.",
+      "value": "50% em Basic ou Professional, até 5 vagas",
+      "validity": "12 meses",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.apollo.io/startups",
+      "evidence": "A pausa oficial é para parceiros novos, não para toda candidatura de startups vinculadas.",
+      "verified": "2026-12-04"
+    }
+  ],
+  "existing_patch": [
+    {
+      "id": "radar-86c8d0655fe53eaf47f5e0f676e60a13",
+      "changes": {
+        "official": "https://www.cloudflare.com/startups/",
+        "evidence": "Para novos participantes desde 1/12, Workers AI não é coberto; AI Gateway também não é coberto. R2 e PlanetScale têm limites próprios.",
+        "verified": "2026-12-04",
+        "value": "US$ 10.000 em créditos",
+        "validity": "12 meses",
+        "amount": 10000,
+        "currency": "USD",
+        "eligibility": "Tier 3 para bootstrapped/autofinanciadas ou com menos de US$ 1 milhão captado, sujeito aos critérios gerais."
+      }
+    },
+    {
+      "id": "aws-founders",
+      "changes": {
+        "official": "https://aws.amazon.com/startups/credits",
+        "evidence": "O teto de US$ 5.000 não é o valor inicial ou automático.",
+        "verified": "2026-12-04",
+        "value": "US$ 1.000 iniciais; até US$ 5.000 somente para selecionadas",
+        "amount": 1000,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "radar-9993add2ee730df188e3418fa2c26bee",
+      "changes": {
+        "official": "https://neon.com/startups",
+        "evidence": "Usuários existentes podem se candidatar. O plano continua e o excedente é cobrado normalmente quando acaba o saldo ou vence o crédito.",
+        "verified": "2026-12-04",
+        "value": "Até US$ 1.000 em créditos Neon",
+        "validity": "12 meses desde a aceitação",
+        "amount": 1000,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "microsoft-startups",
+      "changes": {
+        "official": "https://www.microsoft.com/en-us/startups",
+        "evidence": "Preservar a distinção entre benefício inicial e teto da oferta; o anúncio oficial do teto não garante acesso integral.",
+        "verified": "2026-12-04",
+        "value": "US$ 1.000 iniciais conforme trilha; teto anunciado de até US$ 150.000"
+      }
+    },
+    {
+      "id": "radar-9e118d041c90ed434ea00616bdab58d4",
+      "changes": {
+        "official": "https://vercel.com/startups",
+        "evidence": "Valor é compromisso flexível com acesso Enterprise, não grant em dinheiro nem Vercel AI Gateway Free Tier.",
+        "verified": "2026-12-04",
+        "value": "Até US$ 30.000 em Flexible Commitment Amount",
+        "amount": 30000,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "radar-58e7c97189cecf8b2456a8441ca938e6",
+      "changes": {
+        "official": "https://deepgram.com/startup-program",
+        "evidence": "Página oficial distingue valor inicial direto e possíveis níveis superiores. Créditos não são saldo aprovado, exigem enquadramento e uso elegível no Pay-As-You-Go.",
+        "verified": "2026-12-04",
+        "value": "Oferta direta começa em US$ 1.000; teto anunciado de até US$ 100.000",
+        "validity": "12 meses",
+        "amount": 1000,
+        "currency": "USD",
+        "eligibility": "AI builders e startups em produção ou com lançamento em até seis meses; aprovação e valor dependem do caso."
+      }
+    },
+    {
+      "id": "radar-5b282fc69760af3c16a2f741409d33d8",
+      "changes": {
+        "official": "https://claude.com/programs/startups",
+        "evidence": "Pacote de terceiros não é crédito da Claude API. A trilha VC é independente e a API própria não se confunde com acesso via nuvens parceiras.",
+        "verified": "2026-12-04",
+        "value": "Coorte fechada; até US$ 45.000 em ofertas de parceiros",
+        "status": "Pausado"
+      }
+    },
+    {
+      "id": "radar-0f2a41b07973f12e097a26e6d5fc6bb9",
+      "changes": {
+        "official": "https://elevenlabs.io/startup-grants",
+        "evidence": "Candidatura contínua, uma por empresa. O valor promocional de US$ 5.500+ é estimativa de uso, não dinheiro.",
+        "verified": "2026-12-04",
+        "value": "Plano Scale e 33 milhões de caracteres",
+        "validity": "12 meses",
+        "eligibility": "Startup de produto com menos de 25 pessoas, estratégia de monetização e e-mail comercial. Agências e consultorias são excluídas."
+      }
+    },
+    {
+      "id": "radar-f56f2eed401863f22c261be7c20f9f93",
+      "changes": {
+        "official": "https://openai.com/business/why-openai/startups/",
+        "evidence": "Não há valor fixo geral nem candidatura direta a esse benefício indicada pela página oficial.",
+        "verified": "2026-12-04",
+        "value": "Créditos de API definidos pela oferta do VC"
+      }
+    },
+    {
+      "id": "radar-808bdf02ca42e1444c8934061164397d",
+      "changes": {
+        "official": "https://www.nvidia.com/en-us/startups/",
+        "evidence": "Ingresso gratuito; não há saldo fixo garantido. Confirmar as regras de benefícios no portal.",
+        "verified": "2026-12-04",
+        "value": "Treinamento, suporte, descontos e possíveis créditos de parceiros"
+      }
+    },
+    {
+      "id": "radar-8c40473e36ecaf7447d7395582c8e0a4",
+      "changes": {
+        "official": "https://posthog.com/startups",
+        "evidence": "Os perks estimados em US$ 12.000 não são saldo PostHog. Verificar as exclusões de produtos antes do uso.",
+        "verified": "2026-12-04",
+        "value": "US$ 50.000 na plataforma; perks de parceiros separados",
+        "validity": "12 meses",
+        "amount": 50000,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "notion-startups",
+      "changes": {
+        "official": "https://www.notion.com/startups",
+        "evidence": "O valor promocional de até US$ 12.000 usa 100 funcionários como referência e não é crédito financeiro.",
+        "verified": "2026-12-04",
+        "value": "Até 6 meses de Business com Notion AI",
+        "validity": "1, 3 ou 6 meses conforme perfil"
+      }
+    },
+    {
+      "id": "radar-87ed9dcaf4ce6138f966da2314c43223",
+      "changes": {
+        "official": "https://www.digitalocean.com/hatch",
+        "evidence": "Benefícios de participantes ativos continuam conforme a concessão original.",
+        "verified": "2026-12-04",
+        "value": "Novas inscrições pausadas; valor definido na concessão",
+        "status": "Pausado"
+      }
+    }
+  ],
+  "not_for_import": [
+    {
+      "disposition": "exclude",
+      "id": "medici-1517",
+      "name": "1517 Fund Medici grants",
+      "org": "1517 Fund",
+      "category": "Subvenção",
+      "country": "América do Norte",
+      "audience": [
+        "Fundadores"
+      ],
+      "eligibility": "O subsídio não é concedido a equipes sediadas fora da América do Norte.",
+      "value": "A partir de US$ 1.000",
+      "amount": 1000,
+      "currency": "USD",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.1517fund.com/medici",
+      "evidence": "Mentoria internacional não equivale a elegibilidade financeira.",
+      "verified": "2026-12-04"
+    },
+    {
+      "disposition": "exclude",
+      "id": "stripe-atlas",
+      "name": "Stripe Atlas",
+      "org": "Stripe",
+      "category": "Benefício com custo de entrada",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Requer contratar a incorporação Atlas; não é oferta gratuita de entrada.",
+      "value": "US$ 2.500 em créditos Stripe com incorporação paga",
+      "amount": 2500,
+      "currency": "USD",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://stripe.com/atlas",
+      "evidence": "Bônus de Treasury tem requisitos próprios e não deve ser agregado ao crédito sem elegibilidade.",
+      "verified": "2026-12-04"
+    },
+    {
+      "disposition": "regional_only",
+      "id": "deel-startups-us-payroll",
+      "name": "Deel for Startups",
+      "org": "Deel",
+      "category": "Plano promocional",
+      "country": "Estados Unidos",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Benefício de folha dos EUA; startups apoiadas por VC e com pelo menos US$ 500 mil captados.",
+      "value": "Até 5 vagas gratuitas no U.S. Payroll para startups elegíveis",
+      "status": "Confirmado",
+      "confidence": "Alta",
+      "official": "https://www.deel.com/segments/startups/",
+      "evidence": "Não publicar como folha brasileira ou cinco assentos gratuitos em toda a plataforma.",
+      "verified": "2026-12-04"
+    },
+    {
+      "disposition": "watchlist",
+      "id": "vapi-startups",
+      "name": "Vapi for Startups",
+      "org": "Vapi",
+      "category": "Créditos de IA",
+      "country": "A confirmar",
+      "audience": [
+        "Startups"
+      ],
+      "eligibility": "Pre-seed a Série A, pelo menos US$ 250 mil captados, produto de voz e lançamento em até seis meses.",
+      "value": "7.500 minutos por mês, até 90.000 ao longo do programa",
+      "validity": "12 meses",
+      "status": "Pausado",
+      "confidence": "Alta",
+      "official": "https://vapi.ai/startups",
+      "evidence": "O botão oficial informa que as candidaturas estão em espera. Não enviar automaticamente.",
+      "verified": "2026-12-04"
+    }
+  ]
+}
